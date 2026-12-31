@@ -1,0 +1,19 @@
+OmiNovo Studio Academic License
+
+© 2026 OmiNovo Studio. All rights reserved.
+
+Free for non-commercial academic research, education and personal learning only.
+
+Permitted use
+Use is free for non-commercial academic research, teaching, workshops and personal learning. You may publish results in theses and papers.
+
+Prohibited use
+Commercial use is prohibited. This includes commercial R&D, paid analysis, consulting, commercial training, sale, resale, commercial redistribution and integration into commercial products or services.
+
+Third-party software and data
+This license applies only to the proprietary components of OmiNovo Studio. It does not restrict any rights granted by the separate licenses for third-party software, libraries or data.
+
+Disclaimer
+OmiNovo Studio is provided “as is” without warranties. You are responsible for validating your results and interpretations.
+
+jchoi@inha.ac.kr

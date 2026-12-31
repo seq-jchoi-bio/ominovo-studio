@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7faf7">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://seq-jchoi-bio.github.io/ominovo-studio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OmiNovo Studio">
+  <meta property="og:description" content="Explore RNA-seq, ChIP-seq and ATAC-seq data on your computer.">
+  <meta property="og:url" content="https://seq-jchoi-bio.github.io/ominovo-studio/">
+  <meta name="description" content="Explore OmiNovo Studio, a local desktop application for RNA-seq, ChIP-seq, ATAC-seq, motif discovery and integrated analysis.">
+  <title>OmiNovo Studio | Sequencing data analysis</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="tracks.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap top">
+      <a class="brand" href="#overview" aria-label="OmiNovo Studio home"><img src="assets/mark.svg" width="47" height="47" alt=""><span>OmiNovo<small aria-hidden="true"><b>S</b><b>t</b><b>u</b><b>d</b><b>i</b><b>o</b></small></span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#installation">Installation</a>
+        <a href="#tutorials">Tutorials</a>
+        <a href="#documentation">Documentation</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="aux">
+        <a class="github" href="https://github.com/seq-jchoi-bio/ominovo-studio" target="_blank" rel="noopener noreferrer" aria-label="OmiNovo Studio on GitHub, opens in a new tab" title="OmiNovo Studio on GitHub"><i data-i="github"></i><span>GitHub</span><i data-i="external"></i></a>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Open navigation" aria-controls="navigation"><i data-i="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home">
+      <section id="overview" aria-labelledby="headline">
+        <div class="wrap cover">
+          <div class="intro">
+            <a class="release" href="#about/release" aria-label="Version 1.0.0 pre-release status"><span class="dot"></span>Version 1.0.0 <span class="slash"></span> Pre-release</a>
+            <h1 id="headline">Explore your<br><em>sequencing data.</em></h1>
+            <p>Run RNA-seq, ChIP-seq and ATAC-seq analyses locally in OmiNovo Studio. Connect results across experiments and inspect the code behind each run.</p>
+            <div class="actions">
+              <a class="btn primary" href="#features">Explore features <i data-i="down"></i></a>
+              <a class="btn secondary" href="#installation"><i data-i="book"></i> Installation guide</a>
+            </div>
+          </div>
+          <figure class="landscape" aria-label="Illustration of three sequencing signal tracks over a genomic region">
+            <canvas id="tracks" width="1600" height="1000" aria-hidden="true"></canvas>
+          </figure>
+        </div>
+      </section>
+      <section id="features" class="wrap" aria-label="Explore analysis tools">
+        <div class="tabs-shell">
+          <div class="tabs" role="tablist" aria-label="Analysis tools"></div>
+        </div>
+        <div id="feature-panel" role="tabpanel" tabindex="0"></div>
+      </section>
+      <section class="getting">
+        <div class="wrap path">
+          <div>
+            <h2>Get started with OmiNovo</h2>
+            <p>Choose your computer for step-by-step setup instructions.</p>
+          </div>
+          <div class="platform-links">
+            <a href="#installation/windows"><i data-i="windows"></i> Windows <i data-i="right"></i></a>
+            <a href="#installation/silicon"><i data-i="apple"></i> macOS <i data-i="right"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="manual" hidden></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot-main">
+        <div class="foot-identity">
+          <a class="brand" href="#overview" aria-label="OmiNovo Studio home"><img src="assets/mark.svg" width="47" height="47" alt=""><span>OmiNovo<small aria-hidden="true"><b>S</b><b>t</b><b>u</b><b>d</b><b>i</b><b>o</b></small></span></a>
+          <p>Department of Biological Sciences<br>Inha University</p>
+        </div>
+        <div><strong>Studio</strong><a href="#features">Features</a><a href="#installation">Installation</a><a href="#about/release">Release status</a></div>
+        <div><strong>Resources</strong><a href="#tutorials">Tutorials</a><a href="#documentation">Documentation</a><a href="#documentation/help">Troubleshooting</a></div>
+        <div><strong>Project</strong><a href="#about">About</a><a href="#about/cite">Cite OmiNovo</a><a href="#about/license">License &amp; privacy</a></div>
+      </div>
+      <div class="foot-bottom"><span>© 2026 OmiNovo Studio. All rights reserved.</span><a href="mailto:jchoi@inha.ac.kr">jchoi@inha.ac.kr <i data-i="external"></i></a></div>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="viewer-head"><strong id="caption"></strong><span>
+      <button data-action="zoom" aria-label="Zoom in" title="Zoom in"><i data-i="zoom"></i></button>
+      <button data-action="close" aria-label="Close preview" title="Close preview" autofocus><i data-i="close"></i></button>
+    </span></div>
+    <div class="viewer-body"><img alt=""></div>
+  </dialog>
+  <noscript>Enable JavaScript to see the analysis previews and setup guide.</noscript>
+</body>
+</html>
