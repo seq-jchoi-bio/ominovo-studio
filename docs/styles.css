@@ -91,7 +91,9 @@ h2{font-size:clamp(30px,2.9vw,43px);font-weight:615;line-height:1.13;letter-spac
 .getting{background:#f0f7f3;border-block:1px solid var(--line)}
 .path{padding:57px 0;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .path h2{font-size:clamp(25px,2.2vw,34px);margin-bottom:9px}
-.platform-links{display:flex;gap:12px}
+.platform-links{display:flex;gap:12px;flex-wrap:wrap}
+.platform-links a{white-space:nowrap}
+@media(max-width:1280px){.path{flex-wrap:wrap}}
 .platform-links a{background:#fff;gap:12px;font-size:15px;font-weight:570;padding:14px 19px;border:1px solid #cbdcd2;border-radius:8px}
 .platform-links a svg:last-child{margin-left:12px;width:16px}
 .foot-main{display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr;gap:35px;padding:55px 0 46px}
@@ -156,6 +158,20 @@ dialog::backdrop{background:#051f1cd1}
 .tip{margin:24px 0 32px;background:var(--wash);padding:17px 22px;border-left:3px solid #409879;border-radius:0 8px 8px 0;color:#1b5645}
 .tip strong{font-weight:640;font-size:15px}
 .tip p{font-size:15px;margin:3px 0 0}
+.installer{padding:18px 21px;margin:22px 0 34px;border:1px solid var(--line);border-radius:10px;background:var(--wash)}
+.installer>div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 20px}
+.installer strong{font-size:16px;color:var(--deep);font-weight:640}
+.installer span{font-size:14px;color:var(--text)}
+.installer code{display:block;margin:9px 0;color:var(--green);overflow-wrap:anywhere}
+.library .article > p + h3{margin-top:28px}
+.utility-file{display:block;width:fit-content;max-width:100%;font-size:14px;overflow-wrap:anywhere;color:var(--green);padding:3px 8px;background:var(--wash);border-radius:4px}
+.article .installer p{font-size:14px;margin:0;line-height:1.6}
+@media(max-width:535px){
+ .getting .platform-links{width:100%;display:grid;gap:8px}
+ .getting .platform-links a svg:last-child{margin-left:auto}
+ .installer{padding:15px 16px}
+ .installer code{font-size:13px}
+}
 .steps{padding:0;counter-reset:step;list-style:none}
 .steps>li{position:relative;padding:2px 0 19px 54px;counter-increment:step;min-height:66px}
 .steps>li:last-child{padding-bottom:0}
@@ -239,7 +255,7 @@ details .manual-figure{margin:8px 0}
  .nav-toggle{display:block}
  .nav-toggle svg{width:24px;height:24px}
  .github{padding:10px}
- .aux{gap:5px;margin-right:-7px}
+ .aux{gap:5px}
  .github span,.github svg:last-child{display:block}
  #navigation{display:none;background:white;border-bottom:1px solid var(--line);position:absolute;left:0;top:100%;width:100%;padding:12px var(--gutter) 22px;max-height:calc(100dvh - var(--head));overflow:auto;box-shadow:0 14px 16px #0f35280a}
  .open #navigation{display:block}

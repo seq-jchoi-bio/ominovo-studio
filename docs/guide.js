@@ -28,40 +28,77 @@ function tip(title,body){
 function picture(name,text){
  return '<figure class="manual-figure">'+shot(name,text)+'<figcaption>'+text+'</figcaption></figure>';
 }
-function platformSteps(id) {
- const win=id==='windows',arm=id==='silicon';
- const file='OmiNovo-Studio-'+(win?'Setup-1.0.0-x64.exe':'1.0.0-mac-'+(arm?'arm64':'x64')+'.zip');
- const start=win?[
-  ['Check your Windows PC','<p>Use a 64-bit Intel or AMD PC that meets the current '+outside(docs.win,'Docker Desktop requirements')+'. Check that hardware virtualization is enabled. To check an existing WSL installation, open PowerShell and run <code>wsl --version</code>. Docker requires WSL 2.1.5 or later.</p>'],
-  ['Set up WSL 2','<p>On a PC without WSL, open PowerShell as administrator and run the following command. It installs WSL without Ubuntu.</p>'+commands('wsl --install --no-distribution')+'<p>Restart Windows after the installation. If WSL was already installed, start here instead. Update WSL and check the version.</p>'+commands('wsl --update\nwsl --version')+'<p>'+outside(docs.wsl,'Microsoft WSL commands')+'</p>'],
-  ['Start Docker Desktop','<p>Install '+outside(docs.win,'Docker Desktop for Windows')+' for x86_64. Select the WSL 2 backend and use Linux containers. Wait for the engine to start. In a regular PowerShell window, check the server.</p>'+commands("docker version --format '{{.Server.Os}}/{{.Server.Arch}}'")+'<p>Expect <code>linux/amd64</code>. If your instructor provided Docker Check, run it and look for four passed checks, including file sharing.</p>'+fold([['What if my C drive has limited space?', '<p>Before installing OmiNovo modules, check '+outside(docs.wslDocker,'Docker Desktop settings')+' under <b>Resources → Advanced</b>. Choose a disk image location on a larger drive if available. OmiNovo’s <b>Check drive</b> button checks free space only.</p>']])],
-  ['Install OmiNovo Studio','<p>With your instructor’s validated copy, run <code>'+file+'</code>. Choose a dedicated application folder. For example, you can install to <code>D:\\OmiNovo Studio</code> and keep data in <code>D:\\OmiNovo_Data</code>.</p>']
- ]:[
-  ['Identify your Mac','<p>Open the Apple menu and select <b>About This Mac</b>. '+(arm?'Look for an Apple chip, such as an M1, M2, M3 or M4. If you see an Intel processor, use the <a href="#installation/intel">Intel guide</a>.':'Look for an Intel processor. If you see an Apple M-series chip, use the <a href="#installation/silicon">Apple silicon guide</a>.')+'</p>'],
-  ['Install Docker Desktop','<p>Check the system requirements and choose the '+outside(docs.mac,'Docker Desktop installer for '+(arm?'Apple silicon':'Intel chips'))+'. Open the disk image, move Docker to Applications and launch it. Wait for the engine to start.</p>'],
-  ...(arm?[['Check Intel image support','<p>The Mac package targets Apple silicon. The seven analysis modules use <code>linux/amd64</code> images. In Docker Desktop, open <b>Settings → General</b>. For the first test, choose <b>Apple Virtualization framework</b> and enable <b>Use Rosetta for x86_64/amd64 emulation</b> if available. Apply the change and restart Docker.</p><p>This is a recommended setup. Performance can vary with emulation. See '+outside(docs.settings,'Docker settings')+' and '+outside(docs.vmm,'virtual machine options')+'.</p>']]:[]),
-  ['Install OmiNovo Studio','<p>Extract <code>'+file+'</code>. Drag <b>OmiNovo Studio.app</b> to Applications and open it. Keep the project folder separate from the app.</p><p>The preview build has a local signature and has not been notarized. If macOS blocks it, contact your instructor or the developer.</p>']
- ];
- const common=[
-  ['Activate your installation','<p>Open <b>Activate</b> to use a workshop or academic key. To apply for a key, use <b>Request license</b>, fill in your academic details and review the terms. Approved applicants receive a code by email.</p>'+fold([['View the activation window',picture('activation','OmiNovo Studio · Request license and Activate')]])],
-  ['Choose your storage locations','<p>In <b>Settings → Storage</b>, choose a writable location outside the app folder. The <b>New projects</b> setting controls where the folder picker opens. Download cache, Reference data and Temporary files can share a parent folder. Studio creates separate subfolders.</p><p>The Docker disk has its own storage settings. See <a href="#documentation/storage">storage and project files</a>.</p>'],
-  ['Install modules and check the environment','<p>In <b>Settings → Environment</b>, choose <b>Install and test</b>. An existing installation may show <b>Verify and test</b> instead. Keep Docker running and wait for <b>9 of 9 passed</b>. Install the reference packs you need in the same panel.</p>'+fold([['View a successful self-test',picture('test','Environment · All nine checks passed on a test installation')]])+'<p>If a test fails, see <a href="#documentation/help">troubleshooting</a>.</p>']
- ];
- return steps([...start,...common]);
-}
-const platforms=[
- ['windows','Windows','Windows x64','Intel or AMD · WSL 2','windows'],
- ['silicon','Mac · Apple silicon','macOS on Apple silicon','M-series processors · ARM64','apple'],
- ['intel','Mac · Intel','macOS on Intel','Intel processors · x64','apple']
+const version = document.querySelector('[data-version]').textContent;
+const platforms = [
+ {id:'windows', name:'Windows x64', title:'Windows', chip:'Intel or AMD · WSL 2', icon:'windows',
+  file:'OmiNovo-Studio-Setup-'+version+'-x64.exe', size:'104 MB', verification:'Unsigned installer'},
+ {id:'silicon', name:'Mac · Apple silicon', title:'Mac with Apple silicon', chip:'Apple M-series · arm64', icon:'apple',
+  file:'OmiNovo-Studio-'+version+'-mac-arm64.dmg', size:'120 MB', verification:'Signed and notarized'},
+ {id:'intel', name:'Mac · Intel', title:'Mac with Intel', chip:'Intel processor · x64', icon:'apple',
+  file:'OmiNovo-Studio-'+version+'-mac-x64.dmg', size:'126 MB', verification:'Signed and notarized'}
 ];
+
+function windowsSteps(){
+ return [
+  ['Check your PC','<p>Use a 64-bit Intel or AMD computer with hardware virtualization enabled. Check the '+outside(docs.win,'Docker Desktop requirements')+' for your Windows version.</p>'],
+  ['Set up WSL 2','<p>In PowerShell, run <code>wsl --version</code>. If the WSL version is 2.1.5 or later, continue to Docker Desktop.</p>'+
+   fold([
+    ['WSL is missing','<p>Open PowerShell as administrator. Run the command below and restart Windows. You can use Docker Desktop without installing Ubuntu.</p>'+commands('wsl --install --no-distribution')+'<p>'+outside(docs.wsl,'Microsoft WSL commands')+'</p>'],
+    ['WSL needs an update','<p>Update WSL and check the version again. Restart if prompted.</p>'+commands('wsl --update\nwsl --version')]
+   ])],
+  ['Start Docker Desktop','<p>Install '+outside(docs.win,'Docker Desktop for Windows')+' for x86_64. Use the WSL 2 backend with Linux containers. Wait for the engine to start.</p>'+
+   '<p>In a regular PowerShell window, run this command. A connected engine should report <code>linux/amd64</code>.</p>'+
+   commands("docker version --format '{{.Server.Os}}/{{.Server.Arch}}'")+
+   '<p>If you have <a href="#documentation/windows-tools">Docker Check 1.3</a>, you can use it to check all four prerequisites, including file sharing.</p>'],
+  ['Choose an installation folder','<p>Run the installer shown above. Choose an empty folder such as <code>D:\\OmiNovo Studio</code>. Keep projects outside it.</p>'+
+   '<p>On a fresh setup, Studio places the app in <code>Application</code> and uses a sibling <code>Data</code> folder when writable. Upgrades can retain earlier locations.</p>'+
+   fold([['Will this also move Docker images to D?','<p>Docker manages its own disk. Before installing modules, open Docker Desktop → <b>Settings → Resources → Advanced</b> and check <b>Disk image location</b> if available. Studio’s <b>Check drive</b> only checks free space. See '+outside(docs.wslDocker,'Docker storage on Windows')+'.</p>']])]
+ ];
+}
+
+function macSteps(arm){
+ return [
+  ['Identify your Mac','<p>Open the Apple menu → <b>About This Mac</b>. '+
+   (arm?'An Apple M-series chip uses the <b>arm64</b> installer. If you see Intel, switch to the <a href="#installation/intel">Intel guide</a>.':
+   'An Intel processor uses the <b>x64</b> installer. If you see an Apple M-series chip, switch to the <a href="#installation/silicon">Apple silicon guide</a>.')+'</p>'],
+  ['Start Docker Desktop','<p>Check the requirements and install '+outside(docs.mac,'Docker Desktop for '+(arm?'Apple silicon':'Intel Mac'))+'. Open Docker from Applications and wait for the engine to start.</p>'],
+  ...(arm?[['Check Intel image support','<p>The Studio app is built for Apple silicon. Its seven analysis modules use <code>linux/amd64</code> images. For the first test, open Docker Desktop → <b>Settings → General</b>. If available, choose <b>Apple Virtualization framework</b> and enable <b>Use Rosetta for x86_64/amd64 emulation</b>. Apply changes and restart Docker.</p>'+
+   '<p>See '+outside(docs.settings,'Docker settings')+' for availability and '+outside(docs.vmm,'virtual machine options')+' for alternatives.</p>']]:[]),
+  ['Install from the disk image','<p>Open the <code>.dmg</code> shown above. Drag <b>OmiNovo Studio</b> to <b>Applications</b>, wait for the copy to finish and eject the disk image. Launch Studio from Applications.</p>'+
+   '<p>If macOS blocks the app, keep your security settings in place and contact the developer with the exact message.</p>']
+ ];
+}
+
+function setupSteps(){
+ return [
+  ['Activate Studio','<p>Choose <b>Activate</b> and enter your workshop or academic key. To apply for a key, choose <b>Request license</b>. Approved applicants receive a code by email.</p>'+
+   fold([['View the activation window',picture('activation','OmiNovo Studio · Request license and Activate')]])],
+  ['Review the data folder','<p>In <b>Settings → Storage</b>, check <b>Data folder</b>. Keep the suggested location or choose <b>Change</b>. Open <b>Storage details</b> to see your download cache, reference data and temporary files.</p>'+
+   '<p>You choose the project folder when creating a project. See <a href="#documentation/storage">Storage &amp; project files</a>.</p>'],
+  ['Install the engine and references','<p>Keep Docker Desktop running. Open <b>Settings → Environment</b> and select <b>Install and test</b>. If the modules are already present, use <b>Verify and test</b>. Check that all nine tests pass.</p>'+
+   '<p>Under reference data, select <b>Install recommended</b> if offered. A pack marked <b>Installed</b> is ready. Add milk thistle only if you need it.</p>'+
+   fold([['View a successful self-test',picture('test','Environment · All nine checks passed on a test installation')]])+
+   '<p>If a test fails, see <a href="#documentation/help">troubleshooting</a>.</p>']
+ ];
+}
+
 function installation(id){
- const current=platforms.find(x=>x[0]===id)||platforms[0];
- const status=current[0]==='silicon'?'The ARM64 package has been inspected. A full analysis run on Apple silicon is pending. Public downloads are not yet available.':'Public downloads are pending. These steps are for participants who already have a preview copy from their instructor.';
- return '<div class="wrap installation"><div class="page-title"><div class="kicker">Getting started</div><h1>Installation guide</h1><p>Choose your computer to see its setup steps.</p></div>'+
- '<nav class="systems" aria-label="Operating system">'+platforms.map(item=>'<a href="#installation/'+item[0]+'" '+(item===current?'aria-current="page"':'')+'>'+icon(item[4])+'<span>'+item[1]+'</span></a>').join('')+'</nav>'+
- '<div class="reading"><aside class="install-side"><div class="aside-block"><h3>Before you start</h3><p>You will need an internet connection for activation and initial setup.</p>'+rows([['Engine download','2.13 GB'],['Docker images','8.4 GB'],['Core references','138 MB'],['Milk thistle','216 MB']])+'<p>Milk thistle is optional. Leave additional space for projects and temporary files.</p><a class="link" href="#documentation/help">Troubleshooting '+icon('arrow')+'</a></div></aside>'+
- '<article class="article"><h2>'+current[2]+'</h2><p class="sub">'+current[3]+'</p>'+tip('Version 1.0.0 · Pre-release',status+' <a href="#about/release">Release status</a>')+
- platformSteps(current[0])+'</article></div></div>';
+ const current=platforms.find(p=>p.id===id)||platforms[0];
+ const win=current.id==='windows',arm=current.id==='silicon';
+ const message=arm?'Full analysis testing on Apple silicon is pending. ':'';
+ const tabs=platforms.map(p=>'<a href="#installation/'+p.id+'" '+(p===current?'aria-current="page"':'')+'>'+icon(p.icon)+'<span>'+p.name+'</span></a>').join('');
+ const storage=rows([['Engine download','2.13 GB'],['Docker images','8.4 GB'],['Core references','138 MB'],['Milk thistle','216 MB']]);
+ return '<div class="wrap installation"><div class="page-title"><div class="kicker">Getting started</div><h1>Installation guide</h1>'+
+  '<p>Choose your computer. These instructions are for participants with a preview copy.</p></div>'+
+  '<nav class="systems" aria-label="Operating system">'+tabs+'</nav>'+
+  '<div class="reading"><aside class="install-side"><div class="aside-block"><h3>Before you start</h3>'+
+  '<p>Connect to the internet for activation and initial setup.</p>'+storage+
+  '<p>Milk thistle is optional. Allow extra space for projects and temporary files.</p>'+
+  '<a class="link" href="#documentation/help">Troubleshooting '+icon('arrow')+'</a></div></aside>'+
+  '<article class="article"><h2>'+current.title+'</h2><p class="sub">'+current.chip+'</p>'+
+  '<div class="installer"><div><strong>Studio '+version+' · Preview</strong><span>'+current.size+' · '+current.verification+'</span></div>'+
+  '<code>'+current.file+'</code><p>'+message+'Public downloads are pending. <a href="#about/release">Release status</a></p></div>'+
+  steps([...(win?windowsSteps():macSteps(arm)),...setupSteps()])+'</article></div></div>';
 }
 function referencePages(){
  return [
@@ -79,20 +116,30 @@ function referencePages(){
    ['Milk thistle','Silybum marianum. Install the optional reference pack in Settings → Environment before using this reference.'],
    ['GO enrichment','Check the gene annotation source and the mapping summary. With background set to None, enrichment uses the eligible annotation universe. A custom background changes which genes can be drawn.'],
    ['Motif libraries','Choose a database that fits the question. Review library and run details when comparing motif IDs.']
-  ])+'<h3>Check a reference</h3><p>Open Settings → Environment to install or verify reference packs. In References, inspect the assigned genome and annotation for each assay. Record manual choices with the project.</p>'],
+  ])+'<h3>Check a reference</h3><p>Open <b>Settings → Environment</b>. A pack marked <b>Installed</b> is ready to use. To check its files again, open <b>More actions → Verify files</b>. In References, inspect the assigned genome and annotation for each assay. Record manual choices with the project.</p>'],
   ['methods','Methods & reproducibility',()=>'<p class="lead">Read the run history and the commands that produced a result.</p>'+rows([
    ['RNA-seq','edgeR and DESeq2 for count models. Review design, contrast, statistical test, fold-change threshold and multiple-testing correction for each run.'],
    ['Peak analysis','MACS2 for peak calling and IDR for replicate comparisons. Check the input type, controls, peak settings and threshold.'],
    ['Motif analysis','MEME Suite for motif discovery, enrichment, scanning, comparison and positional analysis. Record the sequence window, library and background.'],
    ['Gene sets','Review annotation mappings, gene universe and GO term selection. For semantic grouping, inspect the representative terms and their members.']
   ])+'<h3>Trace an analysis</h3><p>Open a saved run, then expand Console at the bottom of Studio. Inspect the command, script and execution log when available. Compare saved settings with any edits before rerunning.</p><p>Use About in Studio for the relevant package versions. Cite the tools and datasets used alongside the <a href="#about/cite">software citation</a>.</p>'],
-  ['storage','Storage & project files',()=>'<p class="lead">Keep the project document and run folders together when moving a study.</p>'+rows([
+  ['storage','Storage & project files',()=>'<p class="lead">Open Settings → Storage to review where Studio saves data.</p><p>Use <b>Change</b> next to <b>Data folder</b> to set one location for <code>Downloads</code>, <code>References</code> and <code>Temp</code>. Open <b>Storage details</b> to check the actual paths. Earlier versions may use separate locations, even after reinstalling.</p>'+rows([
    ['New projects','The initial folder for the project picker. Confirm the actual destination when creating a project. Existing projects stay in place.'],
    ['Download cache','Temporary storage for module and reference downloads, including interrupted transfers.'],
    ['Reference data','Verified local copies of installed reference packs. The previous copies remain when switching locations.'],
    ['Temporary files','Scratch space for local analysis, table preparation, previews and tests.'],
    ['Docker disk','Docker Desktop manages its virtual disk separately. Check drive includes the selected drive in capacity checks.']
-  ])+'<h3>Move a project</h3><p>Save and close it first. Copy the entire project folder, including the <code>.ominovo</code> document and its analysis folders. Reopen the copy and locate external inputs if prompted. Legacy <code>.ominovo.json</code> documents can still be opened.</p>'],
+  ])+'<h3>Move a project</h3><p>Save and close it first. Copy the entire project folder, including the <code>.ominovo</code> document and its analysis folders. Reopen the copy and locate external inputs if prompted. Legacy <code>.ominovo.json</code> documents can still be opened.</p>'+
+   '<h3>Remove Studio</h3><p>Back up projects and keep them outside the app folder. On Windows, see <a href="#documentation/windows-tools">Windows utilities</a> for optional cleanup.</p>'+
+   '<p>On Mac, you can remove the app in Finder. To reclaim space from analysis modules first, follow the steps below.</p>'+
+   fold([['Mac removal steps','<p>With Docker Desktop running, open <b>Settings → Environment → Maintenance &amp; Recovery</b>. Use <b>Remove analysis modules</b> only if other users of this release no longer need them. You can also clear the download cache.</p><p>Quit Studio. Move <b>OmiNovo Studio</b> from Applications to the Trash. Reference data, license information and projects can remain on disk. If you need help removing them, contact the developer.</p>']])],
+  ['windows-tools','Windows utilities',()=>'<p class="lead">Two optional tools for Windows x64. You can install and use Studio without them.</p>'+
+   '<h3>Docker Check 1.3</h3><code class="utility-file">OmiNovo-Docker-Check-1.3.zip</code><p>Before installing Studio, start Docker Desktop. Extract the ZIP and open the checker. Expect four passes for WSL 2, the Linux engine, a test container and file sharing.</p>'+
+   '<p>The CPU and memory figures, when available, describe the Docker engine’s capacity. The check does not read project files. If a step fails, use <b>Copy report</b> and review it before sharing.</p>'+
+   '<h3>Cleanup 1.0.2</h3><code class="utility-file">OmiNovo-Cleanup-Windows-x64.zip</code><p>To remove Studio or its data, save your projects and close Studio. Extract the ZIP outside the installation folder. Read the included instructions, then open <code>OmiNovo-Cleanup-x64.exe</code> from the Windows account that installed Studio.</p>'+
+   '<p>Select only the items you intend to remove. Review the listed locations before confirming. Leave Docker Desktop running if you want to review installed analysis modules.</p>'+
+   tip('Keeping your license','Leave both license options off for a routine cleanup. Resetting the device identity may require a new key and does not free the old registration.')+
+   '<p>Both utilities are unsigned preview builds. Follow your institution’s software policy. If a tool is blocked, contact the developer.</p>'],
   ['help','Troubleshooting',()=>'<p class="lead">Start in Settings → Environment and expand the failed check.</p>'+fold([
     ['Docker is installed, but the engine is unavailable','<p>Start Docker Desktop and wait for its engine. Check that Linux containers are active. On Windows, use the server check in the <a href="#installation/windows">Windows guide</a>. A Docker CLI version alone only confirms the client.</p>'],
     ['There is no Ubuntu distribution on Windows','<p>Docker Desktop can run its WSL 2 backend without a separate Ubuntu installation. Check WSL and start Docker Desktop before running the test again.</p>'],
@@ -108,12 +155,14 @@ function projectPages(){
   ['studio','OmiNovo Studio',()=>'<p class="lead">A desktop workspace for researchers and students exploring expression, protein binding and chromatin accessibility.</p><p>Studio runs analyses on your computer using a local Docker engine. Each project keeps its results and analysis history. Students can follow a run in Console and inspect the underlying scripts.</p>'+rows([
     ['Developer','Janghyun Choi, Ph.D.'],['Project supervisor','Jinmi Yoon, Ph.D.'],['Affiliation','Department of Biological Sciences, Inha University'],['Contact','<a href="mailto:jchoi@inha.ac.kr">jchoi@inha.ac.kr</a>'],['Developer profile',outside('https://github.com/seq-jchoi-bio','seq-jchoi-bio on GitHub')]
    ])+'<p>The feature previews use simulated data or built-in examples. The desktop interface may vary by version.</p><p>For technical questions, see <a href="#documentation/help">troubleshooting</a> or contact the developer.</p>'],
-  ['release','Release status',()=>'<p class="lead">OmiNovo Studio 1.0.0 is in validation. Public downloads are pending.</p>'+rows([
-   ['Windows x64','The preview installer targets Intel and AMD x64 computers. It is unsigned. Follow the <a href="#installation/windows">Windows setup guide</a> if you have a preview copy.'],
-   ['Mac · Apple silicon','An ARM64 desktop package has been built. Running the Linux AMD64 analysis modules on Apple silicon still needs hardware validation. <a href="#installation/silicon">Review the setup</a>.'],
-   ['Mac · Intel','The x64 application has been launched on Intel hardware. The Mac preview packages use local signatures and are not notarized. <a href="#installation/intel">Review the setup</a>.']
-  ])+'<p>For a workshop, use the build supplied by your instructor. Follow institutional software policies and contact the developer if installation is blocked.</p>'],
-  ['cite','Cite OmiNovo',()=>'<p class="lead">Include the Studio version in your methods section.</p><p>Choi, J. (2026). <i>OmiNovo Studio</i> (Version 1.0.0) [Computer software].</p>'+commands('@misc{ominovo2026,\n  author = {Janghyun Choi},\n  title = {{OmiNovo Studio}},\n  year = {2026},\n  note = {Computer software, version 1.0.0}\n}','BibTeX')+'<a class="link" href="assets/OmiNovo-Studio.bib" download="OmiNovo-Studio.bib">Save BibTeX '+icon('down')+'</a><p>Cite the analysis methods, software packages and reference datasets used for your results. Package credits are available in About within Studio.</p>'],
+  ['release','Release status',()=>'<p class="lead">OmiNovo Studio '+version+' is in testing. Public downloads are pending.</p>'+
+   '<p>Already have a preview copy? Choose the guide for your computer.</p>'+
+   rows(platforms.map(p=>['<a href="#installation/'+p.id+'">'+p.name+'</a>',
+     '<code>'+p.file+'</code><br>'+p.size+' · '+p.verification+
+     (p.id==='silicon'?'<br>Full analysis testing on Apple silicon is pending.':'')]))+
+   '<h3>What changed in '+version+'?</h3><p>One data folder now holds downloads, references and temporary files. Existing storage settings are preserved. Installed reference packs now show their status directly.</p>'+
+   '<p>Docker Check 1.3 and Cleanup 1.0.2 are <a href="#documentation/windows-tools">optional Windows utilities</a>. Mac users can run the self-test in Studio and follow the <a href="#documentation/storage">Mac removal instructions</a>.</p>'],
+  ['cite','Cite OmiNovo',()=>'<p class="lead">Cite the version you used. This example is for the 1.0.1 preview.</p><p>Choi, J. (2027). <i>OmiNovo Studio</i> (Version 1.0.1, preview) [Computer software].</p>'+commands('@misc{ominovo2027,\n  author = {Janghyun Choi},\n  title = {{OmiNovo Studio}},\n  year = {2027},\n  note = {Computer software, version 1.0.1 (preview)}\n}','BibTeX')+'<a class="link" href="assets/OmiNovo-Studio.bib" download="OmiNovo-Studio.bib">Save BibTeX '+icon('down')+'</a><p>Cite the analysis methods, software packages and reference datasets used for your results. Package credits are available in About within Studio.</p>'],
   ['license','License & privacy',()=>'<p class="lead">Free for non-commercial academic research, education and personal learning.</p><p>The OmiNovo Studio Academic License permits teaching, workshops and publication of research results. Commercial use of the proprietary components is prohibited. Third-party software and data keep their own terms.</p><p><a href="assets/OMINOVO-LICENSE.txt" download="OMINOVO-LICENSE.txt">Save the academic license</a></p><h3>What leaves the computer?</h3><p>Analysis runs locally. License requests send your name, affiliation, email, position, intended use and consent record to the SmarLens service for review and administration. Activation sends your code and a random installation identifier. Module downloads use a signed certificate to confirm access.</p><p>These steps do not send research files. Workshop keys can be activated without submitting a personal profile. For access, corrections or deletion of registration information, email <a href="mailto:jchoi@inha.ac.kr">jchoi@inha.ac.kr</a>.</p><h3>Website hosting</h3><p>GitHub Pages hosts this website. GitHub logs visitor IP addresses for security. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer" target="_blank">GitHub Pages data collection</a>.</p>']
  ];
 }

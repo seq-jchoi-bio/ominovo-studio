@@ -6,11 +6,13 @@ Explore RNA-seq, ChIP-seq and ATAC-seq data on your computer. Compare results ac
 
 ## Getting started
 
-Version 1.0.0 is in validation. Public installers and tutorials are pending. Workshop participants with a preview copy can follow the setup guide for their computer.
+Version 1.0.1 is in testing. Public installers and tutorials are pending. If you have a preview copy, choose the guide for your computer.
 
-- [Windows x64](https://seq-jchoi-bio.github.io/ominovo-studio/#installation/windows)
-- [Mac with Apple silicon](https://seq-jchoi-bio.github.io/ominovo-studio/#installation/silicon) · Full analysis validation on Apple silicon is pending.
-- [Mac with an Intel processor](https://seq-jchoi-bio.github.io/ominovo-studio/#installation/intel)
+- [Windows x64](https://seq-jchoi-bio.github.io/ominovo-studio/#installation/windows) · Intel or AMD with Docker Desktop and WSL 2.
+- [Mac with Apple silicon](https://seq-jchoi-bio.github.io/ominovo-studio/#installation/silicon) · Signed and notarized arm64 DMG. Full analysis testing on Apple silicon is pending.
+- [Mac with an Intel processor](https://seq-jchoi-bio.github.io/ominovo-studio/#installation/intel) · Signed and notarized x64 DMG.
+
+[Docker Check 1.3 and Cleanup 1.0.2](https://seq-jchoi-bio.github.io/ominovo-studio/#documentation/windows-tools) are optional Windows utilities. On Mac, run the self-test in Studio. See [release status](https://seq-jchoi-bio.github.io/ominovo-studio/#about/release) for package details.
 
 This repository contains the public website and documentation. The desktop application and its analysis engine are distributed separately. Feature previews use simulated data or built-in examples.
 
